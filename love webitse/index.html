@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Kavi 💖</title>
+  <style>
+    body{margin:0;font-family:sans-serif;background:#fff0f6;color:#222;text-align:center;}
+    .page{display:none;min-height:100vh;align-items:center;justify-content:center;flex-direction:column;padding:20px;}
+    .active{display:flex;}
+    .card{background:#fff;border-radius:20px;box-shadow:0 6px 18px rgba(0,0,0,.15);padding:30px;max-width:600px;}
+    button{margin:10px;padding:10px 20px;font-size:16px;border-radius:12px;border:none;cursor:pointer;}
+    .btn-accent{background:#ff4d6d;color:white;}
+    .btn-ghost{background:transparent;border:2px solid #ff4d6d;color:#ff4d6d;}
+    .loveType{font-size:2em;color:#ff3366;font-weight:bold;margin-bottom:20px;}
+    #hearts{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:10;}
+    .heart{position:absolute;animation:float 8s linear forwards;}
+    @keyframes float{0%{transform:translateY(0);}100%{transform:translateY(-100vh);opacity:0;}}
+    .footer{margin-top:20px;font-size:12px;color:#666;}
+    .big-love{font-size:2.5em;color:#ff1a4d;font-weight:bold;margin:20px 0;}
+    .teddy{font-size:70px;animation:hug 1.5s infinite alternate;}
+    @keyframes hug{0%{transform:translateX(-10px);}100%{transform:translateX(10px);}}
+  </style>
+</head>
+<body>
+  <div id="hearts"></div>
+
+  <!-- Page 1 -->
+  <section id="page1" class="page active">
+    <div class="card">
+      <div class="loveType">Do you love me? 💖</div>
+      <div class="row">
+        <button class="btn-accent" onclick="goYes()">Yes</button>
+        <button class="btn-ghost" onclick="goNo()">No</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Page 2 (Replaced with apology for Kavi) -->
+  <section id="page2" class="page">
+    <div class="card">
+      <div class="loveType">Do you still love me, abhi bhi gussa ho? 😔</div>
+      <p style="text-align:left; line-height:1.6;">
+        Dear Kavi 💌,<br><br>
+        Mujhe pata hai kabhi kabhi meri baaton se tumhe chot lag jaati hai.  
+        Lekin mera irada kabhi bhi tumhe dukh dene ka nahi hota.  
+        Tum meri zindagi ki sabse khoobsurat cheez ho.  
+        Agar maine tumhe hurt kiya hai toh dil se maafi chahta hoon.  
+        <br><br>
+        Kavi, main tumhe hamesha khush dekhna chahta hoon,  
+        tumhari muskaan meri duniya ko roshan kar deti hai.  
+        Bas ek chance aur de do, main har din tumhe deserve karne ki koshish karunga.  
+        <br><br>
+        Tum meri sabse badi strength ho, meri aadat ho, meri sukoon ho.  
+        I love you more than words can say. ❤️
+      </p>
+      <div class="row">
+        <button class="btn-accent" onclick="goNext()">Next ➜</button>
+        <button class="btn-ghost" onclick="backToStart()">◀ Back</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Page 3 -->
+  <section id="page3" class="page">
+    <div class="card stack">
+      <div class="center"><div class="loveType">I love you</div></div>
+      <p>Mere liye tum sirf ek naam nahi, tum meri aadat ho, meri sukoon ho.  
+      Tumhari hasi meri duniya ko aur khoobsurat bana deti hai.  
+      Main promise karta hoon zyada sununga, kam ladunga, aur be-intaha pyaar dunga. 🧸</p>
+      <div class="row">
+        <button class="btn-accent" onclick="goTeddy()">Next ➜</button>
+        <button class="btn-ghost" onclick="backToStart()">Start Over</button>
+      </div>
+    </div>
+    <div class="footer">Made with pyaar • Only for Kavi</div>
+  </section>
+
+  <!-- Page 4 (Teddies hugging with big I love you baby) -->
+  <section id="page4" class="page">
+    <div class="card">
+      <div class="teddy">🧸❤️🧸</div>
+      <div class="big-love">I Love You Baby 💖</div>
+      <p>Tum meri duniya ho Kavi. Hamesha mera saath rehna. 🌍💞</p>
+      <div class="row">
+        <button class="btn-accent" onclick="launchConfetti()">Tap for 💖</button>
+        <button class="btn-ghost" onclick="backToStart()">Start Over</button>
+      </div>
+    </div>
+  </section>
+
+<script>
+const pages = { 
+  p1: document.getElementById('page1'), 
+  p2: document.getElementById('page2'), 
+  p3: document.getElementById('page3'),
+  p4: document.getElementById('page4'),
+};
+
+function show(id){
+  Object.values(pages).forEach(p=>p.classList.remove('active'));
+  id.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function backToStart(){ show(pages.p1); }
+function goYes(){ show(pages.p2); sprinkleHearts(14); }
+function goNo(){ show(pages.p2); sprinkleHearts(10); }
+function goNext(){ show(pages.p3); sprinkleHearts(18); }
+function goTeddy(){ show(pages.p4); sprinkleHearts(20); }
+
+const heartWrap = document.getElementById('hearts');
+
+function sprinkleHearts(n=10){
+  for(let i=0;i<n;i++) addHeart();
+}
+
+function addHeart(){
+  const el = document.createElement('div');
+  el.className = 'heart';
+  el.textContent = Math.random() < .5 ? '❤' : '💗';
+  el.style.left = Math.random()*100 + 'vw';
+  el.style.animationDelay = (Math.random()*2)+'s';
+  el.style.fontSize = (14 + Math.random()*26) + 'px';
+  heartWrap.appendChild(el);
+  setTimeout(()=> el.remove(), 8000);
+}
+
+function launchConfetti(){
+  for(let i=0;i<40;i++){
+    setTimeout(addHeart, i*60);
+  }
+}
+
+document.querySelectorAll('button').forEach(btn=>{
+  btn.addEventListener('keyup', e=>{
+    if(e.key==='Enter' || e.key===' '){
+      e.target.click();
+    }
+  });
+});
+</script>
+</body>
+</html>
